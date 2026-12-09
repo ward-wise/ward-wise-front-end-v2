@@ -131,3 +131,13 @@ def test_mayor_data_rulings_hold():
     notes = {(p["name"], a["qid"]): a.get("note") for p in d["people"] for a in p["answers"]}
     assert notes[("Lori Lightfoot", "E11")] and notes[("Richard J. Daley", "S4")]
     assert d["anchor"]["mid"] == 0
+
+
+def test_weekly_zoom_forwards_to_the_zoom_room(built_site: Path):
+    target = site.REDIRECTS["/weekly-zoom"]
+    assert target.startswith("https://us06web.zoom.us/j/") and "pwd=" in target
+    html = (built_site / "weekly-zoom" / "index.html").read_text(encoding="utf-8")
+    assert f'content="0; url={target}"' in html
+    # The passcode lives in the query string, so nothing may be appended to it.
+    assert "location.search" not in html
+    assert 'content="noindex"' in html
