@@ -86,6 +86,9 @@ def report_area(slug: str, area_id: str):
 
 def _redirect_keeping_query(target: str):
     # Same as the built meta-refresh pages: the query string (metric, area…) carries over.
+    # A full URL (the Zoom room) forwards as written.
+    if "://" in target:
+        return lambda: redirect(target, 302)
     return lambda: redirect(target + (f"?{request.query_string.decode()}" if request.query_string else ""), 301)
 
 
