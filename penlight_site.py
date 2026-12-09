@@ -112,6 +112,9 @@ REDIRECTS: dict[str, str] = {
     "/support": "/get-involved",
     "/help": "/get-involved",
     "/contribute": "/get-involved",
+    # the weekly meeting's Zoom room, so invites carry our own link (2026-12). A full URL forwards
+    # as written: a visitor's query string is not appended to it. New Zoom link = change it here.
+    "/weekly-zoom": "https://us06web.zoom.us/j/84746326282?pwd=fWMhuJ7IzTcIwZziA52E68cwSPKsIe.1",
 }
 
 # Endpoints that live in the private app (Flask on Lambda). Same host in production — CloudFront

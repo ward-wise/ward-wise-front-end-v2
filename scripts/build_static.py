@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from html import escape
 import json
 import os
 import shutil
@@ -55,12 +56,18 @@ def git_sha(default: str = "local") -> str:
 
 
 def redirect_html(target: str) -> str:
+    # A path on this site keeps the visitor's query string and fragment; a full URL (the Zoom
+    # room) goes out exactly as written and stays out of search results.
+    external = "://" in target
+    href = escape(target, quote=True)
+    carry = "" if external else " + location.search + location.hash"
+    robots = "<meta name=\"robots\" content=\"noindex\">" if external else ""
     return (
         "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
-        f"<meta http-equiv=\"refresh\" content=\"0; url={target}\">"
-        f"<link rel=\"canonical\" href=\"{target}\"><title>Redirecting…</title></head>"
-        f"<body><p>Moved to <a href=\"{target}\">{target}</a>.</p>"
-        "<script>location.replace(" + json.dumps(target) + " + location.search + location.hash)</script>"
+        f"<meta http-equiv=\"refresh\" content=\"0; url={href}\">{robots}"
+        f"<link rel=\"canonical\" href=\"{href}\"><title>Redirecting…</title></head>"
+        f"<body><p>Moved to <a href=\"{href}\">{href}</a>.</p>"
+        "<script>location.replace(" + json.dumps(target) + carry + ")</script>"
         "</body></html>\n"
     )
 
