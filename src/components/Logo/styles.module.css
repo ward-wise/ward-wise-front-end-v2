@@ -1,0 +1,20 @@
+.wrapper {
+  flex-shrink: 0;
+}
+
+.beam {
+  stop-color: var(--color-brand);
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-brand);
+}
+
+.dot {
+  fill: var(--color-brand);
+}
+
+.base {
+  fill: var(--color-on-surface);
+}
