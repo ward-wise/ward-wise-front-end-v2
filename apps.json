@@ -1,0 +1,53 @@
+{
+  "_comment": "The cards on /apps. To add your app: one entry here, plus a 1200x750 screenshot at static/apps/<id>.jpg. 'note' is for anything a visitor should know before they click, like sample numbers.",
+  "apps": [
+    {
+      "id": "fieldhouse",
+      "name": "Fieldhouse",
+      "url": "https://fieldhouse.wardwise.org/",
+      "kind": "Map game",
+      "question": "Could you find any address in Chicago?",
+      "what": "Drag a dot across the city and learn how its street grid works, one short round at a time.",
+      "data": "City streets, rivers and neighborhood outlines",
+      "by": "Harry Brisson",
+      "alt": "A map of Chicago with a blue dot at 400 West and 600 South, above a Play button."
+    },
+    {
+      "id": "soundscape",
+      "name": "Soundscape",
+      "url": "https://soundscape.wardwise.org/",
+      "kind": "Map with music",
+      "question": "Which blocks made Chicago's music?",
+      "what": "See where the city's musicians grew up and the corners they sing about. Tap a place to hear it.",
+      "data": "Wikidata, web research, Spotify and OpenStreetMap",
+      "by": "Harry Brisson",
+      "measures": { "label": "See its measures", "url": "/sources#source-soundscape" },
+      "code": { "label": "See the measure's code", "url": "https://github.com/HarryBrisson/soundscape-measure" },
+      "alt": "A dark map of Chicago covered in blue and purple dots, thickest on the South Side."
+    },
+    {
+      "id": "moonhenge",
+      "name": "Moonhenge",
+      "url": "https://moonhenge.zagwa.org/",
+      "kind": "Friend of Ward Wise",
+      "question": "When will the moon line up with your street?",
+      "what": "Find the nights a low moon sits between buildings, and where to stand. Covers Chicago, New York and Los Angeles.",
+      "data": "Moon positions, OpenStreetMap streets and building heights",
+      "by": "Harry Brisson",
+      "alt": "A grid of cards, each showing the moon low between dark building outlines."
+    },
+    {
+      "id": "block-club",
+      "name": "Block Club Check-Up",
+      "url": "https://ward-wise.github.io/ward-wise-story-template/",
+      "kind": "Starter example",
+      "question": "How does our ward do on what a block club can push on?",
+      "what": "A small page to copy. It ranks one ward on city services and neighbor ties.",
+      "note": "Shows made-up sample numbers.",
+      "data": "Ward Wise measures",
+      "by": "The Ward Wise team",
+      "code": { "label": "Copy the template", "url": "https://github.com/ward-wise/ward-wise-story-template" },
+      "alt": "A ranking page with sliders showing where a ward falls among 50 on each city service."
+    }
+  ]
+}
