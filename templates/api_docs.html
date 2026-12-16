@@ -8,25 +8,44 @@
       <p class="eyebrow">Developers</p>
       <h1>Ward Wise API</h1>
       <p>
-        Two read-only endpoints over the same data the dashboard uses: one ward's numbers in
-        context, and the dictionary that explains what every metric means.
-        <a href="{{ url_for('ui.about_page') }}">Ask for a key &rarr;</a>
+        Four read-only endpoints over the same data the dashboard uses: one ward's numbers, one
+        metric across every ward, one metric over time, and the dictionary that explains them all.
+        <a href="mailto:harry@wardwise.org?subject=Ward%20Wise%20API%20key">Email us for a key &rarr;</a>
       </p>
     </div>
 
     <section class="panel metrics-panel">
       <div class="panel-heading">
         <h2>Authentication</h2>
-        <p>Every request needs a key, sent as a header. Keys are issued by request — they're free,
-          we just like knowing who's building on this.</p>
+        <p>Every request needs a key, sent as a header. Keys are free. Email
+          <a href="mailto:harry@wardwise.org?subject=Ward%20Wise%20API%20key">harry@wardwise.org</a>
+          and say what you're building.</p>
       </div>
       <pre class="api-code">curl -H "X-API-Key: wwp_1a2b3c4d_…" \
   https://penlight.wardwise.org/api/v1/wards/12</pre>
       <p class="api-note">
         <code>Authorization: Bearer &lt;token&gt;</code> works too. Never put a key in a query
         string — it would end up in logs and browser history. A missing key returns
-        <code>401 api_key_required</code>; a revoked one returns <code>403 api_key_invalid</code>.
+        <code>401 api_key_required</code>; an unknown or revoked one returns
+        <code>403 api_key_invalid</code>.
       </p>
+      <p class="api-note">
+        <strong>From a web page</strong> — a page on any site can call the API from the browser.
+        Anyone can read a key that ships in a page's source, so ask each visitor for their own, as the
+        <a href="https://github.com/ward-wise/ward-wise-story-template" rel="noopener">story template</a>
+        does, or call the API from a server.
+      </p>
+      <pre class="api-code">import requests
+
+response = requests.get(
+    "https://penlight.wardwise.org/api/v1/metrics/c311_response_days",
+    headers={"X-API-Key": "wwp_1a2b3c4d_…"},
+)
+response.raise_for_status()
+for ward in response.json()["wards"][:5]:
+    print(ward["rank"], ward["ward_id"], ward["value"])</pre>
+      <p class="api-note">The numbers in the sample responses on this page are examples, not the
+        current totals.</p>
     </section>
 
     <section class="panel metrics-panel">
@@ -41,21 +60,25 @@
       </p>
       <pre class="api-code">{
   "ward": { "ward_id": "12", "ward_number": 12,
-            "neighborhoods": ["Brighton Park", "Mckinley Park", "New City"] },
+            "display_name": "Ward 12",
+            "neighborhoods": ["Brighton Park", "Mckinley Park", "…"] },
   "year": "latest",
-  "available_years": ["2003", "2004", "…", "2026"],
-  "metric_count": 96,
+  "available_years": ["1970", "1971", "…", "2026"],
+  "metric_count": 316,
   "metrics": [
     {
       "metric_id": "c311_response_days",
-      "label": "311 Response Time",
+      "label": "311 Response Time (per report)",
       "unit": "days", "direction": "lower", "category": "good_governance",
-      "value": 10.24,
-      "ward_average": 9.31,
-      "rank": 34, "wards_measured": 50,
-      "normalized_score": 41.7
+      "value": 9.33,
+      "ward_average": 10.7498,
+      "rank": 14, "wards_measured": 50,
+      "normalized_score": 76.3,
+      "data_through": "2026-11-22", "date_type": "period_end",
+      "partial_year": true
     }
-  ]
+  ],
+  "notes": { "rank": "1 = best for this metric's direction.", "…": "…" }
 }</pre>
       <p class="api-note">
         <code>ward_average</code> is the unweighted mean across wards that have a value — the
@@ -64,38 +87,101 @@
         <code>normalized_score</code> is the 0–100 position within that year's distribution, where
         higher is always better regardless of direction.
       </p>
+      <p class="api-note">
+        <code>data_through</code> is the date the value runs through. Metrics update on different
+        schedules, so one <code>latest</code> response mixes dates, and a year can include an older
+        value carried forward. <code>partial_year</code> is <code>true</code> when that year was
+        still in progress: don't compare the value with a full year. <code>date_type</code> is
+        <code>period_end</code>, <code>collected</code> when the date is the day we collected the
+        value, or <code>null</code> when we can't say which.
+      </p>
+    </section>
+
+    <section class="panel metrics-panel">
+      <div class="panel-heading">
+        <h2><code>GET /api/v1/metrics/{metric_id}</code></h2>
+        <p>One metric across every ward, best rank first.</p>
+      </div>
+      <p class="api-note">
+        <strong>Path</strong> <code>metric_id</code> — an id from <code>/api/v1/metrics</code>.
+        An unknown one returns <code>404 metric_not_found</code>.<br>
+        <strong>Query</strong> <code>year</code> — a four-digit year, or <code>latest</code> (default).
+      </p>
+      <pre class="api-code">{
+  "metric": { "metric_id": "c311_response_days", "label": "311 Response Time (per report)",
+              "unit": "days", "direction": "lower", "category": "good_governance" },
+  "year": "latest",
+  "ward_average": 10.7498,
+  "wards_measured": 50,
+  "wards": [
+    {
+      "ward_id": "12", "value": 9.33,
+      "rank": 14, "normalized_score": 76.3,
+      "data_through": "2026-11-22", "date_type": "period_end",
+      "partial_year": true
+    }
+  ]
+}</pre>
+    </section>
+
+    <section class="panel metrics-panel">
+      <div class="panel-heading">
+        <h2><code>GET /api/v1/metrics/{metric_id}/history</code></h2>
+        <p>Every measurement of one metric, oldest first, with nothing carried forward.</p>
+      </div>
+      <p class="api-note">
+        <strong>Query</strong> <code>ward</code> — optional. Keeps one ward in <code>values</code>;
+        <code>ward_average</code> still covers every ward measured.
+        An unknown ward returns <code>404 ward_not_found</code>.
+      </p>
+      <pre class="api-code">{
+  "metric": { "metric_id": "c311_response_days", "…": "…" },
+  "ward_id": "12",
+  "point_count": 16,
+  "points": [
+    {
+      "data_through": "2025-12-31", "date_type": "period_end",
+      "partial_year": false,
+      "ward_average": 9.3458, "wards_measured": 50,
+      "values": { "12": 10.24 }
+    }
+  ]
+}</pre>
     </section>
 
     <section class="panel metrics-panel">
       <div class="panel-heading">
         <h2><code>GET /api/v1/metrics</code></h2>
-        <p>What each metric measures, where it comes from, and which years it covers. The numbers in the sample responses on this page are examples, not the current totals.</p>
+        <p>What each metric measures, where it comes from, and which years it covers.</p>
       </div>
       <pre class="api-code">{
-  "metric_count": 137,
-  "data_years": [2003, 2004, "…", 2026],
+  "metric_count": 318,
+  "data_years": [1970, 1971, "…", 2026],
   "metrics": [
     {
       "metric_id": "c311_response_days",
-      "label": "311 Response Time",
-      "description": "How many days the city takes to close common 311 requests here.",
+      "label": "311 Response Time (per report)",
+      "description": "Days the city takes to close common 311 requests.",
       "category": "good_governance",
       "unit": "days", "direction": "lower",
-      "source": "Chicago 311 service requests",
+      "source": "Chicago 311 service requests", "source_url": null, "explore": null,
       "calculation": "One value per calendar year since 2011: median days-to-close …",
       "methodology_short": "Median days to close six common 311 request types …",
+      "methodology": null,
+      "measure_family": null, "measure_family_label": null, "source_variant": null,
       "time_invariant": false, "valid_from": null,
-      "data_years": [2011, 2012, "…", 2025],
-      "coverage": { "status": "populated", "populated_ward_count": 50 },
+      "data_years": [2011, 2012, "…", 2026],
+      "coverage": { "status": "available_unweighted", "populated_ward_count": 50 },
       "nominator": { "name": "Connor Florczyk", "ward_id": "42" }
     }
   ]
 }</pre>
       <p class="api-note">
-        <code>direction</code> is <code>higher</code>, <code>lower</code>, or <code>neutral</code>
+        <code>direction</code> is <code>higher</code> or <code>lower</code>
         — it tells you which way is good, which you need before ranking anything yourself.
         <code>data_years</code> lists the years actually measured; a gap means no measurement, not
-        a zero.
+        a zero. Metrics that share a <code>measure_family</code> are the same measure counted from
+        different sources, named in <code>source_variant</code>: pick one instead of adding them up.
       </p>
     </section>
 
@@ -106,7 +192,8 @@
       <ul class="api-list">
         <li>A metric's absence for a year is missing data, never zero — check <code>data_years</code>.</li>
         <li>Comparing two years only makes sense for metrics remeasured in both; a vintage value
-          carried forward is the same measurement, not new evidence.</li>
+          carried forward is the same measurement, not new evidence. Use <code>/history</code> for
+          trends, and leave out points where <code>partial_year</code> is true.</li>
         <li>Most metrics are allocated to wards from finer geography, so treat small differences as
           noise. <code>coverage.populated_ward_count</code> tells you how many wards a metric
           actually reaches.</li>
