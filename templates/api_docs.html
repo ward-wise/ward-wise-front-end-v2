@@ -10,16 +10,46 @@
       <p>
         Four read-only endpoints over the same data the dashboard uses: one ward's numbers, one
         metric across every ward, one metric over time, and the dictionary that explains them all.
-        <a href="mailto:harry@wardwise.org?subject=Ward%20Wise%20API%20key">Email us for a key &rarr;</a>
+        <a href="#get-a-key">Get a free key &rarr;</a>
       </p>
     </div>
+
+    <section class="panel metrics-panel" id="get-a-key">
+      <div class="panel-heading">
+        <h2>Get a key</h2>
+        <p>Keys are free. Tell us what you're building, and we'll email you a link to your key.</p>
+      </div>
+      <form id="api-key-request-form" class="metric-recommendation-form" novalidate>
+        <div class="recommendation-contact-grid">
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label>
+            Project name
+            <input name="project" type="text" maxlength="120" required placeholder="Block club map, class project…">
+          </label>
+        </div>
+        <label>
+          What are you building?
+          <textarea name="use_case" rows="3" minlength="15" maxlength="1000" required placeholder="What it does, and who it's for"></textarea>
+        </label>
+        <label>
+          Link <span>(optional)</span>
+          <input name="url" type="text" inputmode="url" maxlength="300" placeholder="Your site or repository">
+        </label>
+        <input name="website" type="text" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="surprise-button">Email me a link</button>
+        <p id="api-key-request-status" role="status" hidden></p>
+      </form>
+      <p class="api-note">We use your email only to send the link and to contact you about your key.
+        <a href="/privacy">Privacy</a></p>
+    </section>
 
     <section class="panel metrics-panel">
       <div class="panel-heading">
         <h2>Authentication</h2>
-        <p>Every request needs a key, sent as a header. Keys are free. Email
-          <a href="mailto:harry@wardwise.org?subject=Ward%20Wise%20API%20key">harry@wardwise.org</a>
-          and say what you're building.</p>
+        <p>Every request needs a key, sent as a header.</p>
       </div>
       <pre class="api-code">curl -H "X-API-Key: wwp_1a2b3c4d_…" \
   https://penlight.wardwise.org/api/v1/wards/12</pre>
@@ -28,6 +58,17 @@
         string — it would end up in logs and browser history. A missing key returns
         <code>401 api_key_required</code>; an unknown or revoked one returns
         <code>403 api_key_invalid</code>.
+      </p>
+      <p class="api-note">
+        <strong>Limits</strong> — a new key allows about 60 calls a minute and 5,000 a day, counted
+        from midnight UTC. Over the limit, calls return <code>429 rate_limited</code> with a
+        <code>Retry-After</code> header: the seconds to wait. The data changes about once a week, so
+        save what you fetch. Need more? Email
+        <a href="mailto:harry@wardwise.org?subject=Ward%20Wise%20API%20limits">harry@wardwise.org</a>.
+      </p>
+      <p class="api-note">
+        <strong>Lost your key?</strong> We can't show it again. Ask for another with the same email,
+        and the new key replaces the old one.
       </p>
       <p class="api-note">
         <strong>From a web page</strong> — a page on any site can call the API from the browser.
@@ -204,4 +245,8 @@ for ward in response.json()["wards"][:5]:
       </ul>
     </section>
   </main>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='api_docs.js') }}"></script>
 {% endblock %}
