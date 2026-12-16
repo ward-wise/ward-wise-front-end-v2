@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Data sources · Ward Wise{% endblock %}
+{# fd-involved brings the idea board and numbered-step styles from /get-involved. #}
+{% block body_class %}fd-theme fd-involved fd-src{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="fd-hero">
+      <div class="fd-wrap fd-stack">
+        <p class="fd-eyebrow">Data sources</p>
+        <h1 class="fd-h1">Where the numbers come from.</h1>
+        <p class="fd-sub">Open a source to see what it covers and which measures we build from it.</p>
+        <dl class="src-figures">
+          <div><dd id="src-total-measures">–</dd><dt>measures</dt></div>
+          <div><dd>{{ source_registry.sources | length }}</dd><dt>sources</dt></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="fd-section-tight src-body" aria-label="All sources">
+      <div class="fd-wrap fd-stack-lg">
+        <div class="src-controls">
+          <label class="src-search"><span class="fd-sr">Search sources and measures</span>
+            <input type="text" id="src-search" placeholder="Search sources or measures" autocomplete="off"></label>
+          <label class="src-order"><span class="fd-sr">Order</span>
+            <select id="src-order" disabled>
+              <option value="publisher">By publisher</option>
+              <option value="count">Most measures first</option>
+            </select></label>
+        </div>
+        <p class="fd-small" id="src-status" aria-live="polite">A measure built from two sources counts under both.</p>
+
+        <section class="src-group" id="src-ranked" hidden>
+          <h2 class="fd-h2">Most measures first</h2>
+          <div class="src-list"></div>
+        </section>
+
+        {# The list is rendered here, so it reads without JavaScript. sources.js adds the live counts
+           and each source's measures. #}
+        {% for publisher in source_registry.publishers %}
+          <section class="src-group" data-publisher="{{ publisher.id }}" aria-labelledby="pub-{{ publisher.id }}">
+            <h2 class="fd-h2" id="pub-{{ publisher.id }}">{{ publisher.name }}</h2>
+            <p class="fd-body">{{ publisher.blurb }}</p>
+            <div class="src-list">
+              {% for source in source_registry.sources if source.publisher == publisher.id %}
+                <details class="src-row" id="source-{{ source.id }}" data-source="{{ source.id }}">
+                  <summary>
+                    <span class="src-name">{{ source.name }}</span>
+                    <span class="src-what">{{ source.what }}</span>
+                    <span class="src-count" data-count></span>
+                  </summary>
+                  <div class="src-detail">
+                    {% if source.watch %}<p><strong>Know before you use it.</strong> {{ source.watch }}</p>{% endif %}
+                    <p><strong>Getting the data.</strong> {{ source.access }}.</p>
+                    <p class="fd-actions">
+                      <a class="fd-more" href="{{ source.url }}" rel="noopener">Go to the source</a>
+                      {% for repo in source.code or [] %}<a class="fd-more" href="{{ repo.url }}" rel="noopener">Our code: {{ repo.name }}</a>{% endfor %}
+                    </p>
+                    <div data-measures></div>
+                  </div>
+                </details>
+              {% endfor %}
+            </div>
+          </section>
+        {% endfor %}
+
+        {# A new measure can arrive before its source is listed. Show it instead of losing it. #}
+        <section class="src-group" id="src-unsorted" hidden>
+          <h2 class="fd-h2">Not yet sorted</h2>
+          <p class="fd-body">These measures are new, and we haven't matched them to a source yet.</p>
+          <ul class="src-measures"></ul>
+        </section>
+        <p class="fd-dict-none" id="src-none" hidden>No sources match that search.</p>
+      </div>
+    </section>
+
+    <section class="fd-section fd-fill" id="build" aria-labelledby="src-build">
+      <div class="fd-wrap fd-stack-lg">
+        <div class="fd-stack">
+          <p class="fd-tag">Build a measure</p>
+          <h2 class="fd-h1" id="src-build">Turn a source into a new measure.</h2>
+          <ol class="gi-steps">
+            <li><strong>Pick a source</strong> above. One we already use is the easiest start.</li>
+            <li><strong>See how we used it.</strong> Sources with an "Our code" link have a working example you can copy.</li>
+            <li><strong>Start a repo</strong> from <a href="https://github.com/ward-wise/ward-wise-measure-template" rel="noopener">the measure template</a>.</li>
+            <li><strong>Send it in</strong> by following <a href="https://github.com/ward-wise/ward-wise-measures/blob/main/ADDING_A_MEASURE.md" rel="noopener">the guide</a>. Once it's accepted, we publish it for every ward and neighborhood.</li>
+          </ol>
+          <p class="fd-body">No code? <a href="{{ url_for('ui.suggest_metric') }}">Nominate a measure</a> and tell us why it matters.</p>
+        </div>
+        <div class="fd-stack">
+          <h3 class="fd-h2">Ideas that need a source</h3>
+          <p class="fd-body">Residents asked for these, and we haven't found the data. Do you know where it lives?</p>
+          <div class="gi-board" data-idea-board data-labels="needs-data" data-cta="Suggest a source on GitHub"
+               data-empty="Every idea has a source right now."></div>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}
+
+{% block scripts %}
+  <script type="application/json" id="source-map">{{ {"labels": source_registry.labels, "metrics": source_registry.metrics} | tojson }}</script>
+  <script src="{{ url_for('static', filename='common.js', v=asset_version) }}"></script>
+  <script src="{{ url_for('static', filename='sources.js', v=asset_version) }}"></script>
+  <script src="{{ url_for('static', filename='get_involved.js', v=asset_version) }}"></script>
+{% endblock %}

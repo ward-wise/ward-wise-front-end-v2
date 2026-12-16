@@ -53,6 +53,7 @@ def main(argv: list[str]) -> int:
             problems.append("static/presets.js: too few presets or duplicate ids")
     except Exception as error:  # noqa: BLE001
         problems.append(f"static/presets.js: not parseable as the pipeline parses it ({error})")
+    problems += [f"sources.json: {problem}" for problem in site.source_problems(site.load_sources())]
     for required in (".nojekyll", "404.html", "build.json", "CNAME"):
         if not (out / required).exists():
             problems.append(f"missing {required}")

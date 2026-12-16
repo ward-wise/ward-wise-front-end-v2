@@ -44,6 +44,27 @@ use), write the template extending `base.html`, and build. If the page should ap
 Explore menu it needs an entry in the API's view registry too — open an issue and it'll be added
 upstream, then `views.json` gets refreshed from `/api/views`.
 
+## Adding a data source
+
+`/sources` lists every public source behind the measures. The list is `sources.json`:
+
+- `sources`: one entry per real source, with its publisher, link, what it covers, how to get it
+  (`access`), and anything a builder should know first (`watch`). `code` links a repo that uses it.
+- `labels`: the API gives each measure one loose source label. This maps a label to source ids.
+  `main` sources supply what is measured and are counted; `helps` sources correct or model it.
+- `metrics`: the same, for a single measure whose label is too broad. It wins over `labels`.
+
+A live measure whose label isn't mapped shows under "Not yet sorted" on the page, and
+`tests/test_sources_browser.py` names it. Add the label and the test passes.
+
+## Adding a sister site
+
+`/apps` is a gallery of small sites people have made. Add an entry to `apps.json` and a 1200×750
+screenshot at `static/apps/<id>.jpg`, then open a pull request into `dev`. Give the one question
+your site answers, and use `note` for anything a visitor should know first, like sample numbers.
+
+The dev server reads `apps.json` and `sources.json` when it starts, so restart it to see an edit.
+
 ## One file the backend reads
 
 `static/presets.js` (the curated lists on the map) is also read by the API repo's pipeline, which

@@ -89,6 +89,15 @@
       "public": true
     },
     {
+      "key": "apps",
+      "endpoint": "ui.apps_page",
+      "label": "Sister sites",
+      "group": "Explore",
+      "blurb": "Games, maps and small sites that volunteers have made about Chicago.",
+      "path": "/apps",
+      "public": true
+    },
+    {
       "key": "planning",
       "endpoint": "ui.planning",
       "label": "Planners and community groups",
@@ -185,6 +194,15 @@
       "group": "Reference",
       "blurb": "Every measure Ward Wise tracks — what it means, where it comes from, how it's computed.",
       "path": "/dictionary",
+      "public": true
+    },
+    {
+      "key": "sources",
+      "endpoint": "ui.sources_page",
+      "label": "Data sources",
+      "group": "Reference",
+      "blurb": "Every source behind the measures, what it covers, and which measures come from it.",
+      "path": "/sources",
       "public": true
     },
     {

@@ -26,6 +26,10 @@ ROOT = Path(__file__).resolve().parent
 TEMPLATES = ROOT / "templates"
 STATIC = ROOT / "static"
 VIEWS_JSON = ROOT / "views.json"
+# The public data sources behind the measures (/sources) and the sister sites (/apps). Both are plain
+# JSON so a volunteer can add an entry without touching a template.
+SOURCES_JSON = ROOT / "sources.json"
+APPS_JSON = ROOT / "apps.json"
 
 # The live site. Pages this repo does NOT carry (survey, account, admin, request-access…) stay in
 # the private app and are reached on the same host in production; locally they link out to it.
@@ -87,6 +91,8 @@ PAGES: tuple[Page, ...] = (
     Page("near_change", "/near/change", "near_change.html", "ui.near_change_page"),
     Page("dictionary", "/dictionary", "dictionary.html", "ui.dictionary_page"),
     Page("data_notes", "/data-notes", "data_notes.html", "ui.data_notes_page"),
+    Page("sources", "/sources", "sources.html", "ui.sources_page"),
+    Page("apps", "/apps", "apps.html", "ui.apps_page"),
     Page("your_city", "/your-city", "your_city.html", "ui.your_city"),
     Page("about", "/about", "about.html", "ui.about_page"),
     Page("get_involved", "/get-involved", "get_involved.html", "ui.get_involved_page"),
@@ -112,6 +118,8 @@ REDIRECTS: dict[str, str] = {
     "/support": "/get-involved",
     "/help": "/get-involved",
     "/contribute": "/get-involved",
+    # what people call the gallery out loud (2026-12)
+    "/sister-sites": "/apps",
     # the weekly meeting's Zoom room, so invites carry our own link (2026-12). A full URL forwards
     # as written: a visitor's query string is not appended to it. New Zoom link = change it here.
     "/weekly-zoom": "https://us06web.zoom.us/j/84746326282?pwd=fWMhuJ7IzTcIwZziA52E68cwSPKsIe.1",
@@ -140,6 +148,37 @@ APP_PATH_PREFIXES: tuple[str, ...] = (
 
 def load_views() -> dict:
     return json.loads(VIEWS_JSON.read_text(encoding="utf-8"))
+
+
+def load_sources() -> dict:
+    return json.loads(SOURCES_JSON.read_text(encoding="utf-8"))
+
+
+def load_apps() -> list[dict]:
+    return json.loads(APPS_JSON.read_text(encoding="utf-8"))["apps"]
+
+
+def source_problems(registry: dict) -> list[str]:
+    """What's wrong with sources.json, in words. A mapping that names a missing source would drop
+    measures from the page's counts without any error."""
+    problems: list[str] = []
+    publishers = {publisher["id"] for publisher in registry["publishers"]}
+    ids = [source["id"] for source in registry["sources"]]
+    problems += [f"duplicate source id {sid!r}" for sid in sorted({i for i in ids if ids.count(i) > 1})]
+    for source in registry["sources"]:
+        for key in ("id", "name", "publisher", "url", "what", "access"):
+            if not source.get(key):
+                problems.append(f"source {source.get('id')!r} lacks {key}")
+        if source.get("publisher") not in publishers:
+            problems.append(f"source {source.get('id')!r}: unknown publisher {source.get('publisher')!r}")
+    for section in ("labels", "metrics"):
+        for name, uses in registry[section].items():
+            if not uses.get("main"):
+                problems.append(f"{section}: {name!r} names no main source")
+            for sid in [*uses.get("main", []), *uses.get("helps", [])]:
+                if sid not in ids:
+                    problems.append(f"{section}: {name!r} points at unknown source {sid!r}")
+    return problems
 
 
 def nav_groups(views: dict) -> list[tuple[str, list[SimpleNamespace]]]:
@@ -200,6 +239,8 @@ def make_environment(version_for: Callable[[str], str], *, app_base: str = "", g
         "build_sha": build_sha,
         "app_base": app_base,
         "site_flags": SITE_FLAGS,
+        "source_registry": load_sources(),
+        "sister_apps": load_apps(),
     })
     return env
 

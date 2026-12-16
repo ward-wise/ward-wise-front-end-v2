@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Sister sites · Ward Wise{% endblock %}
+{% block body_class %}fd-theme fd-involved fd-apps{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="fd-hero">
+      <div class="fd-wrap fd-stack">
+        <p class="fd-eyebrow">Sister sites</p>
+        <h1 class="fd-h1">Small sites about a big city.</h1>
+        <p class="fd-sub">Each one answers a single question about Chicago. Try one, then make your own.</p>
+      </div>
+    </section>
+
+    <section class="fd-section-tight app-body" aria-label="Sister sites">
+      <div class="fd-wrap">
+        {# The cards come from apps.json. #}
+        <ul class="app-cards">
+          {% for app in sister_apps %}
+            <li class="fd-card app-card" id="app-{{ app.id }}">
+              <a class="app-shot" href="{{ app.url }}" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="{{ url_for('static', filename='apps/' ~ app.id ~ '.jpg') }}" alt="{{ app.alt }}" width="1200" height="750" loading="lazy">
+              </a>
+              <div class="app-text">
+                <p class="fd-tag">{{ app.kind }}</p>
+                <h2 class="fd-h2"><a href="{{ app.url }}" rel="noopener">{{ app.name }}</a></h2>
+                <p class="app-question">{{ app.question }}</p>
+                <p class="fd-body">{{ app.what }}</p>
+                {% if app.note %}<p class="app-note">{{ app.note }}</p>{% endif %}
+                <dl class="app-facts">
+                  <div><dt>Made from</dt><dd>{{ app.data }}</dd></div>
+                  <div><dt>Made by</dt><dd>{{ app.by }}</dd></div>
+                </dl>
+                <p class="fd-actions">
+                  <a class="fd-more" href="{{ app.url }}" rel="noopener">Open {{ app.name }}</a>
+                  {% if app.measures %}<a class="fd-more" href="{{ app.measures.url }}">{{ app.measures.label }}</a>{% endif %}
+                  {% if app.code %}<a class="fd-more" href="{{ app.code.url }}" rel="noopener">{{ app.code.label }}</a>{% endif %}
+                </p>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="fd-section fd-fill" id="build" aria-labelledby="app-build">
+      <div class="fd-wrap fd-stack-lg">
+        <div class="fd-stack">
+          <p class="fd-tag">Build a site</p>
+          <h2 class="fd-h1" id="app-build">Make one of your own.</h2>
+          <ol class="gi-steps">
+            <li><strong>Pick a reader and a question.</strong> "How does our ward do on potholes?" for a block club is plenty.</li>
+            <li><strong>Find your data.</strong> Use <a href="{{ url_for('ui.dictionary_page') }}">our measures</a>, or go straight to <a href="{{ url_for('ui.sources_page') }}">a source</a>.</li>
+            <li><strong>Copy the template.</strong> <a href="https://github.com/ward-wise/ward-wise-story-template" rel="noopener">The story template</a> is one page, and GitHub hosts it free.</li>
+            <li><strong>Save the numbers you need</strong> as a file in your repo. Our <a href="{{ url_for('ui.api_docs_page') }}">API</a> doesn't answer web pages on other sites yet.</li>
+            <li><strong>Add your card here</strong> with a pull request to <a href="https://github.com/ward-wise/ward-wise-front-end-v2/blob/main/CONTRIBUTING.md#adding-a-sister-site" rel="noopener">this site's repo</a>.</li>
+          </ol>
+        </div>
+        <div class="fd-stack">
+          <h3 class="fd-h2">Sites people have asked for</h3>
+          <div class="gi-board" data-idea-board data-labels="story-idea" data-cta="Claim it on GitHub"
+               data-empty="No site ideas are open right now. Have one? Add it to the board."></div>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='common.js', v=asset_version) }}"></script>
+  <script src="{{ url_for('static', filename='get_involved.js', v=asset_version) }}"></script>
+{% endblock %}
