@@ -42,7 +42,8 @@ what's merged.
 Add a `Page` to `penlight_site.PAGES` (path, template, and the `ui.<name>` endpoint the templates
 use), write the template extending `base.html`, and build. If the page should appear in the
 Explore menu it needs an entry in the API's view registry too — open an issue and it'll be added
-upstream, then `views.json` gets refreshed from `/api/views`.
+upstream, then `views.json` gets refreshed from `/api/views`. An entry with `"in_menu": false` keeps its
+page and its release check but stays out of the menu; give it a card in `apps.json` instead.
 
 ## Adding a data source
 
@@ -57,11 +58,11 @@ upstream, then `views.json` gets refreshed from `/api/views`.
 A live measure whose label isn't mapped shows under "Not yet sorted" on the page, and
 `tests/test_sources_browser.py` names it. Add the label and the test passes.
 
-## Adding a sister site
+## Adding an app
 
-`/apps` is a gallery of small sites people have made. Add an entry to `apps.json` and a 1200×750
+`/apps` is a gallery of small apps people have made. Add an entry to `apps.json` and a 1200×750
 screenshot at `static/apps/<id>.jpg`, then open a pull request into `dev`. Give the one question
-your site answers, and use `note` for anything a visitor should know first, like sample numbers.
+your app answers, and use `note` for anything a visitor should know first, like sample numbers.
 
 The dev server reads `apps.json` and `sources.json` when it starts, so restart it to see an edit.
 

@@ -7598,7 +7598,7 @@ html.is-dark .gi-status.is-data { color: #f0a640; }
   .src-what { grid-column: 1 / -1; grid-row: 2; }
 }
 
-/* /apps: the sister sites, one card each. */
+/* /apps: the gallery, one card each. */
 .app-cards { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
 .app-card { box-shadow: inset 0 0 0 1px var(--line); display: grid; grid-template-rows: auto 1fr; overflow: hidden; padding: 0; }
 /* the picture covers the card's inset edge, so it sits one pixel in */

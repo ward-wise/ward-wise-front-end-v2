@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent
 TEMPLATES = ROOT / "templates"
 STATIC = ROOT / "static"
 VIEWS_JSON = ROOT / "views.json"
-# The public data sources behind the measures (/sources) and the sister sites (/apps). Both are plain
+# The public data sources behind the measures (/sources) and the apps gallery (/apps). Both are plain
 # JSON so a volunteer can add an entry without touching a template.
 SOURCES_JSON = ROOT / "sources.json"
 APPS_JSON = ROOT / "apps.json"
@@ -182,10 +182,12 @@ def source_problems(registry: dict) -> list[str]:
 
 
 def nav_groups(views: dict) -> list[tuple[str, list[SimpleNamespace]]]:
-    """[(group, [view, …]), …] in registry order, views as attribute objects like the Flask side."""
+    """[(group, [view, …]), …] in registry order, views as attribute objects like the Flask side.
+    A view with "in_menu": false keeps its page and its smoke check but stays out of the menu."""
     groups: list[tuple[str, list[SimpleNamespace]]] = []
     for group in views["groups"]:
-        members = [SimpleNamespace(**view) for view in views["views"] if view["group"] == group]
+        members = [SimpleNamespace(**view) for view in views["views"]
+                   if view["group"] == group and view.get("in_menu", True)]
         groups.append((group, members))
     return groups
 
@@ -232,7 +234,7 @@ def make_environment(version_for: Callable[[str], str], *, app_base: str = "", g
         "url_for": make_url_for(version_for, app_base=app_base),
         "public_base": PUBLIC_BASE,  # absolute URLs for link-preview cards (og:url, og:image)
         "nav_groups": nav_groups(views),
-        "view_endpoints": frozenset(view["endpoint"] for view in views["views"]),
+        "view_endpoints": frozenset(view["endpoint"] for view in views["views"] if view.get("in_menu", True)),
         "ga_id": ga_id,
         "posthog_key": posthog_key,
         "posthog_host": posthog_host,

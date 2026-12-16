@@ -60,6 +60,19 @@ def test_computer_bar_keeps_every_link_and_no_pages_group(browser, site_url):
     assert shown >= 6 and not group, (shown, group)
 
 
+def test_gallery_pages_left_the_menu_but_stay_reachable(browser, site_url):
+    """Menu money and Metrics near you moved to the apps gallery; Alerts stays under More."""
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    page.goto(site_url + "/apps", wait_until="load")
+    links = set(page.evaluate("[...document.querySelectorAll('.gn-links a')].map(a => a.getAttribute('href'))"))
+    cards = set(page.evaluate("[...document.querySelectorAll('.app-card h2 a')].map(a => a.getAttribute('href'))"))
+    context.close()
+    assert {"/apps", "/alerts", "/sources"} <= links, links
+    assert not {"/menu", "/menu/prices", "/menu/costs", "/near"} & links, links
+    assert {"/menu", "/near"} <= cards, cards
+
+
 def test_account_circle_is_hidden_when_signed_out(browser, site_url):
     context, page = _phone_page(browser, site_url)
     visible = page.locator("#nav-account").is_visible()

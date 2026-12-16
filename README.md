@@ -21,7 +21,7 @@ reached on the same host.
 | Reports hub, and one page per report | `/reports`, `/report`, `/compare`, `/reports/term`, `/reports/comparison`, `/reports/deep-dive`, `/reports/data-years` | `reports_hub.html`, `report*.html`, `compare.html` |
 | Index of fifty, Menu money, Metrics near you | `/index`, `/menu`, `/near`, `/near/change` | `index_page.html`, `menu.html`, `near*.html` |
 | Metric dictionary, Data notes, API docs | `/dictionary`, `/data-notes`, `/api-docs` | |
-| Data sources (`sources.json`), sister sites (`apps.json`) | `/sources`, `/apps` | `sources.html`, `apps.html` |
+| Data sources (`sources.json`), apps (`apps.json`) | `/sources`, `/apps` | `sources.html`, `apps.html` |
 | Support, visual signifiers, nominate / submit a photo / your city | `/about` (`/support`), `/signifiers`, `/suggest-metric`, `/suggest-photo`, `/your-city` | |
 
 The full list, with each page's nav label and group, is `views.json` (a snapshot of the API's
