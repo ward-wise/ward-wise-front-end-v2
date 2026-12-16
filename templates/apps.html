@@ -36,6 +36,7 @@
                   <a class="fd-more" href="{{ app.url }}" rel="noopener">Open {{ app.name }}</a>
                   {% if app.measures %}<a class="fd-more" href="{{ app.measures.url }}">{{ app.measures.label }}</a>{% endif %}
                   {% if app.code %}<a class="fd-more" href="{{ app.code.url }}" rel="noopener">{{ app.code.label }}</a>{% endif %}
+                  {% if app.dataset %}<a class="fd-more" href="{{ app.dataset.url }}" rel="noopener">{{ app.dataset.label }}</a>{% endif %}
                 </p>
               </div>
             </li>
