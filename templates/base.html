@@ -80,14 +80,13 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v=asset_version) }}">
   </head>
   <body class="{% block body_class %}fd-theme{% endblock %}" data-page="{{ page_key }}" data-alerts-sending="{{ 'true' if site_flags.alerts_sending else 'false' }}">
-    {# Alerts earn a place in the bar once they send (penlight_site.SITE_FLAGS); until then they sit
-       under More, marked "testing". #}
+    {# The bar holds the main ways in. Pages that work as sites of their own (Menu money, Metrics near
+       you) are reached through the apps gallery; Alerts sits under More and on Your ward. #}
     {% set nav = [
       ('ui.mayor_page', 'Mayor quiz'),
       ('ui.map_page', 'Map'),
       ('ui.residents', 'Your ward'),
-      ('ui.menu_page', 'Menu money'),
-    ] + ([('ui.alerts', 'Alerts')] if site_flags.alerts_sending else []) + [
+      ('ui.apps_page', 'Apps'),
       ('ui.dictionary_page', 'Data'),
       ('ui.about_page', 'About'),
     ] %}
@@ -115,7 +114,7 @@
           {% endfor %}
           {# Every other view (reports, comparisons, data years…) from the registry (views.json),
              grouped, behind one "More" menu so the bar keeps five words. #}
-          {# Views already in the bar (Map, Your ward, Data, and Alerts once they send) are left out of More. #}
+          {# Views already in the bar (Your ward, Apps, Data) are left out of More. #}
           {% set top_endpoints = nav | map(attribute=0) | list %}
           {% set top_paths = [] %}{% for endpoint, label in nav %}{% set _ = top_paths.append(url_for(endpoint)) %}{% endfor %}
           <div class="gn-more">
@@ -203,7 +202,7 @@
             <h2>About</h2>
             <ul>
               <li><a href="{{ url_for('ui.get_involved_page') }}">Get involved</a></li>
-              <li><a href="{{ url_for('ui.apps_page') }}">Sister sites</a></li>
+              <li><a href="{{ url_for('ui.apps_page') }}">Apps</a></li>
               <li><a href="{{ url_for('ui.sources_page') }}">Data sources</a></li>
               <li><a href="/data-notes">Data notes</a></li>
               <li><a href="/api-docs">API docs</a></li>

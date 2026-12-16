@@ -50,7 +50,8 @@
       "group": "Explore",
       "blurb": "What the measures say about the blocks around one address.",
       "path": "/near",
-      "public": true
+      "public": true,
+      "in_menu": false
     },
     {
       "key": "index",
@@ -68,7 +69,8 @@
       "group": "Explore",
       "blurb": "Where each ward office spends its discretionary infrastructure budget.",
       "path": "/menu",
-      "public": true
+      "public": true,
+      "in_menu": false
     },
     {
       "key": "menu_prices",
@@ -77,7 +79,8 @@
       "group": "Explore",
       "blurb": "What each menu item costs a ward, with the source of every price.",
       "path": "/menu/prices",
-      "public": true
+      "public": true,
+      "in_menu": false
     },
     {
       "key": "menu_costs",
@@ -86,14 +89,15 @@
       "group": "Explore",
       "blurb": "How much each kind of menu project actually cost: counts, spread, cheapest and priciest, by year and ward.",
       "path": "/menu/costs",
-      "public": true
+      "public": true,
+      "in_menu": false
     },
     {
       "key": "apps",
       "endpoint": "ui.apps_page",
-      "label": "Sister sites",
+      "label": "Apps",
       "group": "Explore",
-      "blurb": "Games, maps and small sites that volunteers have made about Chicago.",
+      "blurb": "Games, maps and other small apps that volunteers have made about Chicago.",
       "path": "/apps",
       "public": true
     },

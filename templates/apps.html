@@ -1,19 +1,19 @@
 {% extends "base.html" %}
 
-{% block title %}Sister sites · Ward Wise{% endblock %}
+{% block title %}Apps · Ward Wise{% endblock %}
 {% block body_class %}fd-theme fd-involved fd-apps{% endblock %}
 
 {% block content %}
   <main>
     <section class="fd-hero">
       <div class="fd-wrap fd-stack">
-        <p class="fd-eyebrow">Sister sites</p>
-        <h1 class="fd-h1">Small sites about a big city.</h1>
+        <p class="fd-eyebrow">Apps</p>
+        <h1 class="fd-h1">Small apps about a big city.</h1>
         <p class="fd-sub">Each one answers a single question about Chicago. Try one, then make your own.</p>
       </div>
     </section>
 
-    <section class="fd-section-tight app-body" aria-label="Sister sites">
+    <section class="fd-section-tight app-body" aria-label="Apps">
       <div class="fd-wrap">
         {# The cards come from apps.json. #}
         <ul class="app-cards">
@@ -47,20 +47,20 @@
     <section class="fd-section fd-fill" id="build" aria-labelledby="app-build">
       <div class="fd-wrap fd-stack-lg">
         <div class="fd-stack">
-          <p class="fd-tag">Build a site</p>
+          <p class="fd-tag">Build an app</p>
           <h2 class="fd-h1" id="app-build">Make one of your own.</h2>
           <ol class="gi-steps">
             <li><strong>Pick a reader and a question.</strong> "How does our ward do on potholes?" for a block club is plenty.</li>
             <li><strong>Find your data.</strong> Use <a href="{{ url_for('ui.dictionary_page') }}">our measures</a>, or go straight to <a href="{{ url_for('ui.sources_page') }}">a source</a>.</li>
             <li><strong>Copy the template.</strong> <a href="https://github.com/ward-wise/ward-wise-story-template" rel="noopener">The story template</a> is one page, and GitHub hosts it free.</li>
             <li><strong>Save the numbers you need</strong> as a file in your repo, so your visitors don't need a key. The <a href="{{ url_for('ui.api_docs_page') }}">API docs</a> explain how to get them.</li>
-            <li><strong>Add your card here</strong> with a pull request to <a href="https://github.com/ward-wise/ward-wise-front-end-v2/blob/main/CONTRIBUTING.md#adding-a-sister-site" rel="noopener">this site's repo</a>.</li>
+            <li><strong>Add your card here</strong> with a pull request to <a href="https://github.com/ward-wise/ward-wise-front-end-v2/blob/main/CONTRIBUTING.md#adding-an-app" rel="noopener">this site's repo</a>.</li>
           </ol>
         </div>
         <div class="fd-stack">
-          <h3 class="fd-h2">Sites people have asked for</h3>
+          <h3 class="fd-h2">Apps people have asked for</h3>
           <div class="gi-board" data-idea-board data-labels="story-idea" data-cta="Claim it on GitHub"
-               data-empty="No site ideas are open right now. Have one? Add it to the board."></div>
+               data-empty="No app ideas are open right now. Have one? Add it to the board."></div>
         </div>
       </div>
     </section>
