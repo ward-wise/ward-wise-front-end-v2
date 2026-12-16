@@ -11,6 +11,10 @@
       "data": "Aldermanic menu spending records",
       "by": "Sean MacMullan, Harry Brisson and contributors",
       "code": {
+        "label": "See the code",
+        "url": "https://github.com/ward-wise/ward-wise-menu-money"
+      },
+      "dataset": {
         "label": "Get the data",
         "url": "https://github.com/HarryBrisson/ward-wise-menu-data"
       },
