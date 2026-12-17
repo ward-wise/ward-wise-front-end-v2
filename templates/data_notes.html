@@ -11,6 +11,17 @@
       universe; external audits compare our counts to the city's published totals.</p>
   </section>
   <div id="notes-root" class="notes-root">Loading…</div>
+  <section class="notes-root" aria-labelledby="food-inspection-records">
+    <h2 id="food-inspection-records">Reading food inspection records</h2>
+    <p class="near-change-note">The <a href="/dictionary">Food Inspection Failures measure</a>
+      counts inspection outcomes. For a follow-up question, such as how long after a failed
+      routine inspection another visit was recorded, start with the first failure for each
+      food license at a location and match later inspections to that same license and location.</p>
+    <p class="near-change-note">In a <a href="https://spreadsheettoapp.ai/case-studies/chicago-food-inspection-followups#compare-chicago-match-keys">worked Chicago example with source rows and code</a>,
+      matching by address and ZIP alone left the window totals unchanged. It added a conflicting
+      result from a different license on the same follow-up date for three October 2026 cases.
+      To check a follow-up, compare the license and outcome as well as the date.</p>
+  </section>
 </main>
 {% endblock %}
 
